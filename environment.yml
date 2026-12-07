@@ -15,8 +15,8 @@ dependencies:
     - langchain-text-splitters==0.3.11
     - openai==1.109.1
     - chromadb==0.5.23
-    - gradio==5.22.0
-    - python-dotenv==1.1.1
+    - gradio==6.16.0
+    - python-dotenv==1.2.2
     - numpy==1.26.4
     - pandas==2.2.3
     - rouge-score==0.1.2

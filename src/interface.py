@@ -107,7 +107,7 @@ class RAGInterface:
             Configured Gradio Blocks interface
         """
         # Create the interface
-        with gr.Blocks(theme=gr.themes.Soft()) as interface:
+        with gr.Blocks() as interface:
             gr.Markdown("""
             # GuPT: Gothenburg University Information Assistant
             Ask questions about Gothenburg University's courses and programs.
@@ -116,16 +116,10 @@ class RAGInterface:
             with gr.Row(equal_height=True):
                 # Chat column (2/3 of width)
                 with gr.Column(scale=2):
-                    chat_interface = gr.ChatInterface(
+                    gr.ChatInterface(
                         fn=self.process_query,
+                        api_name="chat",
                         examples=AppConstants.EXAMPLE_QUERIES,
-                        css="""
-                        div.message-wrap { height: 600px !important; overflow-y: auto; }
-                        details { margin-top: 10px; }
-                        summary { cursor: pointer; color: #2A6BB0; }
-                        summary:hover { text-decoration: underline; }
-                        """,
-                        type="messages"
                     )
                 
                 # Info column (1/3 of width)
@@ -180,6 +174,13 @@ class RAGInterface:
             "share": False,
             "server_name": "0.0.0.0",
             "server_port": 7860,
+            "theme": gr.themes.Soft(),
+            "css": """
+                div.message-wrap { height: 600px !important; overflow-y: auto; }
+                details { margin-top: 10px; }
+                summary { cursor: pointer; color: #2A6BB0; }
+                summary:hover { text-decoration: underline; }
+            """,
             "show_error": True,
             "quiet": False
         }
